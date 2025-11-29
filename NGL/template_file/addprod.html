@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL - Settings | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #1e293b;
+            --accent: #f43f5e;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        .sidebar-collapsed {
+            width: 80px;
+        }
+
+        .sidebar-collapsed .nav-link span,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .nav-section-label {
+            display: none;
+        }
+
+        .sidebar-collapsed .nav-link i {
+            margin-right: 0;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-collapsed .nav-link {
+            justify-content: center;
+        }
+
+        .content-area {
+            margin-left: 280px;
+            transition: all 0.3s ease;
+        }
+
+        .content-area-collapsed {
+            margin-left: 80px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* .nav-link.active {
+            background-color: var(--primary);
+        } */
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                z-index: 1000;
+                transform: translateX(-100%);
+            }
+            .sidebar-mobile-show {
+                transform: translateX(0);
+            }
+            .content-area {
+                margin-left: 0;
+            }
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .order-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .order-status-processing {
+            background-color: var(--warning);
+        }
+
+        .order-status-shipped {
+            background-color: var(--primary);
+        }
+
+        .order-status-delivered {
+            background-color: var(--success);
+        }
+
+        .order-status-cancelled {
+            background-color: var(--danger);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+        <!-- Sidebar -->
+    <div class="sidebar fixed inset-y-0 left-0 flex flex-col">
+        <!-- Logo -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-800">
+            <div class="flex items-center">
+                <span class="logo-text text-xl font-bold text-white">NGL Admin</span>
+            </div>
+            <button id="sidebarToggle" class="text-gray-400 hover:text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Main Navigation -->
+        <div class="px-4 mb-6">
+            <br><h4 class="nav-section-label text-xs font-semibold uppercase text-gray-400 mb-3">Main</h4>
+            <div class="space-y-2">
+                <a href="dashboard" class="nav-link active flex items-center px-4 py-3 text-white rounded-lg">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-cart mr-3"></i>
+                    <span>Products</span>
+                </a>
+                <a href="orders" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-bag mr-3"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="settings" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-cog mr-3"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <header class="bg-white shadow-sm">
+            <div class="flex items-center justify-between px-6 py-4">
+                <h1 class="text-xl font-semibold text-gray-800">New Product Entry</h1>
+            </div>
+        </header>
+
+        <main class="p-6">
+            <!-- Add Products Form -->
+            <div class="card bg-white rounded-lg shadow">
+                <div class="p-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800">Add Product Form</h2>
+                </div>
+                <form class="p-4" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Product ID</label>
+                        <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f1" placeholder="Enter Product ID">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f2" placeholder="Enter Product Name">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Stock</label>
+                        <input type="number" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f3" placeholder="Enter the Stock available">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Price</label>
+                        <input type="number" step="any" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f4" placeholder="Enter the Product Price">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Image</label>
+                        <input type="file" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f5">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Action</label>
+                        <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f6" placeholder="Available / Out of Stock">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Category</label>
+                        <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f7" placeholder="Laptops / Accessories / Components">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700">Brand</label>
+                        <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="f8" placeholder="DELL / HP / ASUS">
+                    </div>
+                    <button type="submit" class="mt-4 px-4 py-2 bg-purple-600 text-white rounded-md">Confirm Entry</button>
+                </form>
+            </div>
+        </main>
+    </div>
+        <script>
+    // Sidebar toggle functionality
+        const sidebar = document.querySelector('.sidebar');
+        const contentArea = document.querySelector('.content-area');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBox = document.getElementById('searchBox');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            contentArea.classList.toggle('content-area-collapsed');
+        });
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-mobile-show');
+        });
+
+        searchToggle.addEventListener('click', () => {
+            searchBox.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

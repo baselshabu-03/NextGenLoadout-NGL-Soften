@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL - Orders | Orders Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="{% static 'css/dash.css' %}" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <div class="sidebar fixed inset-y-0 left-0 flex flex-col">
+        <!-- Logo -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-800">
+            <div class="flex items-center">
+                <span class="logo-text text-xl font-bold text-white">NGL Admin</span>
+            </div>
+            <button id="sidebarToggle" class="text-gray-400 hover:text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Main Navigation -->
+        <div class="px-4 mb-6">
+            <br><h4 class="nav-section-label text-xs font-semibold uppercase text-gray-400 mb-3">Main</h4>
+            <div class="space-y-2">
+                <a href="dashboard" class="nav-link active flex items-center px-4 py-3 text-white rounded-lg">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-cart mr-3"></i>
+                    <span>Products</span>
+                </a>
+                <a href="/admin_orders" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-bag mr-3"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="settings" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-cog mr-3"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <header class="bg-white shadow-sm">
+            <div class="flex items-center justify-between px-6 py-4">
+                <h1 class="text-xl font-semibold text-gray-800">Orders</h1>
+            </div>
+        </header>
+
+        <main class="p-6">
+            <!-- Orders Table -->
+            <div class="card bg-white rounded-lg shadow">
+                <div class="p-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800">Order List</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Products Purchased</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mode of Payment</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Order rows go here -->
+                            {% for i in c %}
+                            <tr>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.customer.username }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.product.product_id }} - {{ i.product.name }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.quantity }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.address.address }},{{ i.address.state }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.mode_of_payment }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.amount }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.order_date }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">
+                                    {% if i.status == 'Processing' %}
+                                        <span class="order-status order-status-processing"></span> Processing
+                                    {% elif i.status == 'Shipped' %}
+                                        <span class="order-status order-status-shipped"></span> Shipped
+                                    {% elif i.status == 'Delivered' %}
+                                        <span class="order-status order-status-delivered"></span> Delivered
+                                    {% elif i.status == 'Cancelled' %}
+                                        <span class="order-status order-status-cancelled"></span> Cancelled
+                                    {% elif i.status == 'Cancellation Requested' %}
+                                        <div style="display: flex;">
+                                            <span class="order-status order-status-cancelled" style="display: flex; margin: 5px;"></span>
+                                            <div style="display: flex; flex-direction: column; gap: 3px;">
+                                            Cancellation Requested <br>
+                                                <form action="/cancel_approve/{{i.id}}" method="POST">
+                                                    {% csrf_token %}
+                                                    <button style="padding-left: 20px;padding-right: 20px;" type="submit" class="btn-danger badge">Approve</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <span class="order-status">{{ i.status }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    // Sidebar toggle functionality
+        const sidebar = document.querySelector('.sidebar');
+        const contentArea = document.querySelector('.content-area');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBox = document.getElementById('searchBox');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            contentArea.classList.toggle('content-area-collapsed');
+        });
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-mobile-show');
+        });
+
+        searchToggle.addEventListener('click', () => {
+            searchBox.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

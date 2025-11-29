@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL - Settings | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #1e293b;
+            --accent: #f43f5e;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        .sidebar-collapsed {
+            width: 80px;
+        }
+
+        .sidebar-collapsed .nav-link span,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .nav-section-label {
+            display: none;
+        }
+
+        .sidebar-collapsed .nav-link i {
+            margin-right: 0;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-collapsed .nav-link {
+            justify-content: center;
+        }
+
+        .content-area {
+            margin-left: 280px;
+            transition: all 0.3s ease;
+        }
+
+        .content-area-collapsed {
+            margin-left: 80px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* .nav-link.active {
+            background-color: var(--primary);
+        } */
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                z-index: 1000;
+                transform: translateX(-100%);
+            }
+            .sidebar-mobile-show {
+                transform: translateX(0);
+            }
+            .content-area {
+                margin-left: 0;
+            }
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .order-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .order-status-processing {
+            background-color: var(--warning);
+        }
+
+        .order-status-shipped {
+            background-color: var(--primary);
+        }
+
+        .order-status-delivered {
+            background-color: var(--success);
+        }
+
+        .order-status-cancelled {
+            background-color: var(--danger);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Main Content Area -->
+    <header class="bg-white shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4">
+            <h1 class="text-xl font-semibold text-gray-800">Edit Profile</h1>
+        </div>
+    </header>
+
+    <main class="p-6">
+        <!-- Add Products Form -->
+        <div class="card bg-white rounded-lg shadow">
+            <form class="p-4" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Full Name: </label>
+                    <input type="text" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="fname" placeholder="Enter Full Name">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Date of Birth: </label>
+                    <input type="date" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="dob" placeholder="Enter Date of Birth">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Gender:</label>
+                    <select name="f3" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="" disabled selected>Select your Gender:</option>
+                        <option value="M" {% if data.gender == 'M' %}selected{% endif %}>Male</option>
+                        <option value="F" {% if data.gender == 'F' %}selected{% endif %}>Female</option>
+                        <option value="O" {% if data.gender == 'O' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Mobile: </label>
+                    <input type="number" step="any" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="mob" placeholder="Enter the Mobile Number">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Upload Image: </label>
+                    <input type="file" class="w-full max-w-md p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500" name="proimg">
+                </div>
+                <button type="submit" class="mt-4 px-4 py-2 bg-purple-600 text-white rounded-md">Update Profile</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

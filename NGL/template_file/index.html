@@ -1,0 +1,411 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="author" content="Untree.co">
+  <link rel="shortcut icon" href="{% static 'NGL.jpg' %}">
+  <meta name="description" content="" />
+  <meta name="keywords" content="bootstrap, bootstrap4" />
+
+	<!-- Bootstrap CSS -->
+	<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
+	<link href="{% static 'css/style.css' %}" rel="stylesheet">
+	<link href="{% static 'css/premium.css' %}" rel="stylesheet">
+	<title>NGL - Next Generation Loadout</title>
+</head>
+	<body>
+		<!-- Start Header/Navigation -->
+		<nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+
+			<div class="container">
+				<a class="navbar-brand" href="index">NGL<span>.</span></a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse" id="navbarsFurni">
+					<ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+						<li class="nav-item active">
+							<a class="nav-link" href="index">Home</a>
+						</li>
+						<li><a class="nav-link" href="shop">Products</a></li>
+						<!-- <li><a class="nav-link" href="blog">Accessories</a></li> -->
+						<li><a class="nav-link" href="services">Services</a></li>
+						<li><a class="nav-link" href="about">About</a></li>
+						<li><a class="nav-link" href="contact">Contact us</a></li>
+					</ul>
+
+					<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+						<li><a class="nav-link" href="profile"><img src="{% static 'images/user.svg' %}"></a></li>
+						<li><a class="nav-link" href="cart/"><img src="{% static 'images/cart.svg' %}"></a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+		<!-- End Header/Navigation -->
+
+		<!-- Start Hero Section -->
+			<div class="hero">
+				<div class="container">
+					<div class="row justify-content-between">
+						<div class="col-lg-5">
+							<div class="intro-excerpt">
+								<h1>Next Generation<span clsas="d-block"> Loadout</span></h1>
+								<p class="mb-4">Built to Break Limits. Powered to Lead. <br> Uncompromised Power in Your Hands. <br> Where Speed Meets Destiny.</p>
+								<p><a href="shop" class="btn btn-white-outline">Explore</a></p>
+							</div>
+						</div>
+						<div class="col-lg-7">
+							<div class="hero-img-wrap">
+								<img src="{% static 'images/Laptop.png' %}" class="img-fluid">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<!-- End Hero Section -->
+
+		<!-- Start Product Section -->
+		<div class="product-section">
+			<div class="container">
+				<div class="row">
+
+					<!-- Start Column 1 -->
+					<div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+						<h2 class="mb-4 section-title">Gaming with Craze and Passion -</h2>
+						<p class="mb-4">where every click echoes your fire, and every frame fuels your obsession. </p>
+						<p><a href="shop" class="btn">Explore</a></p>
+					</div> 
+					<!-- End Column 1 -->
+
+					<!-- Start Column 2 -->
+					<div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+						<a class="product-item" href="cart">
+							<img src="{% static 'images/Alienware_Dell.png' %}" class="img-fluid product-thumbnail">
+							<h3 class="product-title">Alienware x16 R2 – Dell</h3>
+
+							<span class="icon-cross">
+								<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+							</span>
+						</a>
+					</div> 
+					<!-- End Column 2 -->
+
+					<!-- Start Column 3 -->
+					<div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+						<a class="product-item" href="cart">
+							<img src="{% static 'images/AsusTUF-Gaming_A15.png' %}" class="img-fluid product-thumbnail">
+							<h3 class="product-title">ASUS-TUF-GAMING-A15</h3>
+
+							<span class="icon-cross">
+								<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+							</span>
+						</a>
+					</div>
+					<!-- End Column 3 -->
+
+					<!-- Start Column 4 -->
+					<div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+						<a class="product-item" href="cart">
+							<img src="{% static 'images/MSI-Stealth-14-Studio.png' %}" class="img-fluid product-thumbnail">
+							<h3 class="product-title">MSI Stealth 14 Studio</h3>
+
+							<span class="icon-cross">
+								<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+							</span>
+						</a>
+					</div>
+					<!-- End Column 4 -->
+
+				</div>
+			</div>
+		</div>
+		<!-- End Product Section -->
+
+		<!-- Start Why Choose Us Section -->
+		<div class="why-choose-section">
+			<div class="container">
+				<div class="row justify-content-between">
+					<div class="col-lg-6">
+						<h2 class="section-title">Why Choose Us</h2>
+						<p>We don't just promise quality — we deliver it. Our team ensures every project meets high standards and deadlines, consistently.</p>
+
+						<div class="row my-5">
+							<div class="col-12 services-bg">
+								<div class="row">
+
+									<div class="col-6 col-md-3">
+										<div class="feature">
+											<div class="icon">
+												<img src="{% static 'images/truck.svg' %}" alt="Image" class="img-fluid">
+											</div>
+											<h3>Fast &amp; Free Shipping</h3>
+											<p>No Delays. No Delivery Charges. Just Smooth Shipping.</p>
+										</div>
+									</div>
+
+									<div class="col-6 col-md-3">
+										<div class="feature">
+											<div class="icon">
+												<img src="{% static 'images/bag.svg' %}" alt="Image" class="img-fluid">
+											</div>
+											<h3>Easy to Shop</h3>
+											<p>Designed for simplicity — browse, select, and check out in just a few clicks.</p>
+										</div>
+									</div>
+
+									<div class="col-6 col-md-3">
+										<div class="feature">
+											<div class="icon">
+												<img src="{% static 'images/support.svg' %}" alt="Image" class="img-fluid">
+											</div>
+											<h3>24/7 Support</h3>
+											<p>We're here anytime, every day — your questions, solved without the wait.</p>
+										</div>
+									</div>
+
+									<div class="col-6 col-md-3">
+										<div class="feature">
+											<div class="icon">
+												<img src="{% static 'images/return.svg' %}" alt="Image" class="img-fluid">
+											</div>
+											<h3>Hassle Free Returns</h3>
+											<p>Changed your mind? No worries. Returning is quick, easy, and stress-free.</p>
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-5">
+						<div class="img-wrap">
+							<img src="{% static 'images/Laptop3.png' %}" alt="Image" class="img-fluid">
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!-- End Why Choose Us Section -->
+
+		<!-- Start We Help Section -->
+		<div class="we-help-section">
+			<div class="container">
+				<div class="row justify-content-between">
+					<div class="col-lg-7 mb-5 mb-lg-0">
+						<div class="imgs-grid">
+							<div class="grid grid-1"><img src="{% static 'images/Game.png' %}" alt="Untree.co"></div>
+							<div class="grid grid-2"><img src="{% static 'images/Laptop2.png' %}" alt="Untree.co"></div>
+							<div class="grid grid-3"><img src="{% static 'images/DualLap.png' %}" alt="Untree.co"></div>
+						</div>
+					</div>
+					<div class="col-lg-5 ps-lg-5">
+						<h2 class="section-title mb-4">We Help You Make Modern Technology Accessible</h2>
+						<p>At the heart of what we do is a simple goal — making modern technology easy for everyone to understand, use, and benefit from. Whether it's powerful devices, smart solutions, or cutting-edge tools, we break down complexity and bring tech closer to your everyday life. Our mission is to empower individuals and businesses by turning high-end innovation into accessible, practical solutions that truly make a difference.</p>
+
+						<ul class="list-unstyled custom-list my-4">
+							<li>Simplified Innovation – We turn complex tech into user-friendly solutions anyone can use.</li>
+							<li>Future-Ready Tools – Stay ahead with the latest, cutting-edge technology at your fingertips.</li>
+							<li>Reliable Performance – Count on consistent, high-quality tech that works when you need it.</li>
+							<li>Support That Understands – Get expert help that speaks your language, not just technical jargon.</li>
+						</ul>
+						<p><a href="shop" class="btn">Explore</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End We Help Section -->
+
+		<!-- Start Testimonial Slider -->
+		<div class="testimonial-section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-7 mx-auto text-center">
+						<h2 class="section-title">Reviews</h2>
+					</div>
+				</div>
+
+				<div class="row justify-content-center">
+					<div class="col-lg-12">
+						<div class="testimonial-slider-wrap text-center">
+
+							<div id="testimonial-nav">
+								<span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+								<span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+							</div>
+
+							<div class="testimonial-slider">
+								
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;Super smooth experience! The website is easy to use, and I got my laptop delivered faster than expected. Plus, customer support actually replies instantly — which is rare these days!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/EobardThawne.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Eobard Thawne</h3>
+													<span class="position d-block mb-3">CEO, Founder, S.T.A.R Labs.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;Loved the product quality and the packaging. They made modern tech feel simple and accessible — even for someone like me who’s not very tech-savvy. Definitely coming back!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/BruceWayne.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Bruce Wayne</h3>
+													<span class="position d-block mb-3">CEO, Founder, Wayne Enterprises.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;What really stood out was their 24/7 support. I had a small issue setting up my device, and they walked me through everything patiently. 10/10 service!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/TonyStark.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Tony Stark</h3>
+													<span class="position d-block mb-3">CEO, Founder, Philanthropist, Stark Industries.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Testimonial Slider -->
+
+		<!-- Start Footer Section -->
+		<footer class="footer-section">
+			<div class="container relative">
+
+				<div class="sofa-img">
+					<img src="{% static 'images/Dual.png' %}" alt="Image" class="img-fluid">
+				</div>
+
+				<div class="row g-5 mb-5">
+					<div class="col-lg-4">
+						<div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">NGL<span>.</span></a></div>
+						<p class="mb-4">
+							We believe every gamer deserves the edge. That’s why we bring you a curated range of high-performance gaming laptops built to handle the most intense gameplay. Whether you're battling in competitive arenas or exploring immersive open worlds, our mission is to power your journey with speed, style, and cutting-edge technology—one epic machine at a time.
+						</p>
+
+						<ul class="list-unstyled custom-social">
+							<li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
+						</ul>
+					</div>
+
+					<div class="col-lg-8">
+						<div class="row links-wrap">
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">About us</a></li>
+									<li><a href="#">Services</a></li>
+									<li><a href="#">Blog</a></li>
+									<li><a href="#">Contact us</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Support</a></li>
+									<li><a href="#">Knowledge base</a></li>
+									<li><a href="#">Live chat</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Jobs</a></li>
+									<li><a href="#">Our team</a></li>
+									<li><a href="#">Leadership</a></li>
+									<li><a href="#">Privacy Policy</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Products</a></li>
+									<!-- <li><a href="#">Accessories</a></li> -->
+								</ul>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="border-top copyright">
+					<div class="row pt-4">
+						<div class="col-lg-6">
+							<p class="mb-2 text-center text-lg-start">Copyright &copy;<script>document.write(new Date().getFullYear());</script>. All Rights Reserved.
+            </p>
+						</div>
+
+						<div class="col-lg-6 text-center text-lg-end">
+							<ul class="list-unstyled d-inline-flex ms-auto">
+								<li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+								<li><a href="#">Privacy Policy</a></li>
+							</ul>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</footer>
+		<!-- End Footer Section -->	
+
+		<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+		<script src="{% static 'js/tiny-slider.js' %}"></script>
+		<script src="{% static 'js/custom.js' %}"></script>
+	</body>
+</html>

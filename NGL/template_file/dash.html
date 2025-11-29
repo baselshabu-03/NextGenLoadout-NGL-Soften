@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="https://placehold.co/2000x1500" content="Next Gen gaming setup with RGB lighting showing ultra high-end gaming laptop">
+    <title>NGL - Next Gen Loadout | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="{% static 'css/dash.css' %}" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <div class="sidebar fixed inset-y-0 left-0 flex flex-col">
+        <!-- Logo -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-800">
+            <div class="flex items-center">
+                <span class="logo-text text-xl font-bold text-white">NGL Admin</span>
+            </div>
+            <button id="sidebarToggle" class="text-gray-400 hover:text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex-1 overflow-y-auto py-4">
+            <!-- Main Navigation -->
+            <div class="px-4 mb-6">
+                <h4 class="nav-section-label text-xs font-semibold uppercase text-gray-400 mb-3">Main</h4>
+                <div class="space-y-2">
+                    <a href="dashboard" class="nav-link active flex items-center px-4 py-3 text-white rounded-lg">
+                        <i class="fas fa-tachometer-alt mr-3"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="products" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                        <i class="fas fa-shopping-cart mr-3"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="/admin_orders" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                        <i class="fas fa-shopping-bag mr-3"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="settings" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                        <i class="fas fa-cog mr-3"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="logout" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                        <i class="fas fa-right-from-bracket mr-3"></i>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- Top Navigation -->
+        <header class="bg-white shadow-sm">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="mobileMenuToggle" class="mr-4 text-gray-700 focus:outline-none md:hidden">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="searchToggle" class="text-gray-600 hover:text-gray-700 focus:outline-none">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div id="searchBox" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg z-50">
+                            <input type="text" placeholder="Search..." class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                    </div>
+                    <button class="text-gray-600 hover:text-gray-700 focus:outline-none relative">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-gray-700 focus:outline-none">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="p-6">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <div class="card bg-white rounded-lg shadow">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Revenue</p>
+                                <h2 class="text-2xl font-bold text-gray-800">₹24,780</h2>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-wallet text-purple-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="bg-purple-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-white rounded-lg shadow">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Orders</p>
+                                <h2 class="text-2xl font-bold text-gray-800">1,845</h2>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-shopping-bag text-blue-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-white rounded-lg shadow">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Cancelled Orders</p>
+                                <h2 class="text-2xl font-bold text-gray-800">45</h2>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-shopping-bag text-red-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="bg-red-600 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-white rounded-lg shadow">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Active Customers</p>
+                                <h2 class="text-2xl font-bold text-gray-800">3,142</h2>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-users text-green-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.querySelector('.sidebar');
+        const contentArea = document.querySelector('.content-area');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBox = document.getElementById('searchBox');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            contentArea.classList.toggle('content-area-collapsed');
+        });
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-mobile-show');
+        });
+
+        searchToggle.addEventListener('click', () => {
+            searchBox.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

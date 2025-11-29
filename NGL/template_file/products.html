@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL - Products | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+	<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
+	<link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/dash.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <div class="sidebar fixed inset-y-0 left-0 flex flex-col">
+        <!-- Logo -->
+        <div class="flex items-center justify-between p-4 border-b border-gray-800">
+            <div class="flex items-center">
+                <span class="logo-text text-xl font-bold text-white">NGL Admin</span>
+            </div>
+            <button id="sidebarToggle" class="text-gray-400 hover:text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Main Navigation -->
+        <div class="px-4 mb-6">
+            <br><h4 class="nav-section-label text-xs font-semibold uppercase text-gray-400 mb-3">Main</h4>
+            <div class="space-y-2">
+                <a href="dashboard" class="nav-link active flex items-center px-4 py-3 text-white rounded-lg">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-cart mr-3"></i>
+                    <span>Products</span>
+                </a>
+                <a href="/admin_orders" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-shopping-bag mr-3"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="settings" class="nav-link flex items-center px-4 py-3 text-gray-300 rounded-lg hover:text-white">
+                    <i class="fas fa-cog mr-3"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <header class="bg-white shadow-sm">
+            <div class="flex items-center justify-between px-6 py-4">
+                <h1 class="text-xl font-semibold text-gray-800">Products</h1>
+
+                <p>Search Results for: {{ request.GET.search }}</p>
+
+                <div class="relative">
+                    <form method="GET" action="{% url 'products' %}" class="flex items-center">
+                        {% csrf_token %}
+                        <input type="text" name="search" placeholder="Search by ID or Name" class="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        <button type="submit" class="ml-2">
+                            <i class="fa fa-search"></i> 
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="p-6">
+<!-- 
+            <div class="flex justify-between items-center mb-6">
+                <a href="addprod" class="btn btn-outline-primary btn-sm mt-2">Add Product</a><br><br>
+                <a href="updateprod" class="btn btn-outline-primary btn-sm mt-2">Update Product</a><br><br>
+                <a href="deleteprod" class="btn btn-outline-primary btn-sm mt-2">Delete Product</a><br><br>
+            </div> -->
+
+            <!-- Products Table -->
+            <div class="card bg-white rounded-lg shadow">
+                <div class="p-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800">Product List</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Brand</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Product rows go here -->
+                            {% for i in b %}
+                            <tr>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.product_id }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.name }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.price }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700"><img src="{{ i.image.url }}" height="250px" width="150px"></td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.action }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.stock }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.category }}</td>
+                                <td class="px-6 py-3 text-left text-sm text-gray-700">{{ i.brand }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <br>
+
+        </main>
+    </div>
+
+    <script>
+        // Sidebar toggle functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const contentArea = document.querySelector('.content-area');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const searchToggle = document.getElementById('searchToggle');
+            const searchBox = document.getElementById('searchBox');
+
+            if (sidebarToggle && sidebar && contentArea) {
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('sidebar-collapsed');
+                    contentArea.classList.toggle('content-area-collapsed');
+                });
+            }
+        
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('sidebar-mobile-show');
+                });
+            }
+        
+            if (searchToggle && searchBox) {
+                searchToggle.addEventListener('click', () => {
+                    searchBox.classList.toggle('hidden');
+                });
+            }
+        });     
+
+    </script>
+</body>
+</html>

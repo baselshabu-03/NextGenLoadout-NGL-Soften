@@ -1,0 +1,491 @@
+<!-- /*
+* Bootstrap 5
+* Template Name: Furni
+* Template Author: Untree.co
+* Template URI: https://untree.co/
+* License: https://creativecommons.org/licenses/by/3.0/
+*/ -->
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="author" content="Untree.co">
+  <link rel="shortcut icon" href="{% static 'NGL.jpg' %}">
+
+  <meta name="description" content="" />
+  <meta name="keywords" content="bootstrap, bootstrap4" />
+
+		<!-- Bootstrap CSS -->
+		<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+		<link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
+		<link href="{% static 'css/style.css' %}" rel="stylesheet">
+		<title>NGL - Next Generation Loadout</title>
+	</head>
+
+	<body>
+
+		<!-- Start Header/Navigation -->
+		<nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+
+			<div class="container">
+				<a class="navbar-brand" href="index">NGL<span>.</span></a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse" id="navbarsFurni">
+					<ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+						<li class="nav-item">
+							<a class="nav-link" href="index">Home</a>
+						</li>
+						<li><a class="nav-link" href="shop">Laptops</a></li>
+						<li class="active"><a class="nav-link" href="blog">Accessories</a></li>
+						<li><a class="nav-link" href="services">Services</a></li>
+						<li><a class="nav-link" href="about">About</a></li>
+						<li><a class="nav-link" href="contact">Contact us</a></li>
+					</ul>
+
+					<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+						<li><a class="nav-link" href="cart"><img src="{% static 'images/cart.svg' %}"></a></li>
+					</ul>
+				</div>
+			</div>
+				
+		</nav>
+		<!-- End Header/Navigation -->
+
+		<!-- Start Hero Section -->
+			<div class="hero">
+				<div class="container">
+					<div class="row justify-content-between">
+						<div class="col-lg-5">
+							<div class="intro-excerpt">
+								<h1>Accessories</h1>
+								<p class="mb-4">We offer a wide range of premium gaming accessories designed to elevate your experience. From mechanical keyboards and precision gaming mice to high-quality headsets, cooling pads, and RGB lighting gear, every accessory is handpicked to enhance performance, comfort, and immersion—ensuring you're fully equipped for every battle.</p>
+								<p><a href="blog" class="btn btn-white-outline">Explore</a></p>
+							</div>
+						</div>
+						<div class="col-lg-7">
+							<div class="hero-img-wrap">
+								<img src="{% static 'images/Laptop.png' %}" class="img-fluid">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<!-- End Hero Section -->
+
+		
+
+		<!-- Start Blog Section -->
+		<div class="blog-section">
+			<div class="container">
+				
+				<div class="row">
+
+					<div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/GamingMouse.png' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">RPM Euro Games USB Wireless Gaming Mouse</a></h3>
+								<div class="meta">
+									<span>Rechargeable 500 Mah Battery Dpi Upto 3200 6 Color RGB Lights Rubber Coated Mice, Black-PC</span><hr>
+									<strong class="product-price">$15.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/MechKey.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Ant Esports MK3500 Mechanical Gaming Keyboard,</a></h3>
+								<div class="meta">
+									<span>Red Linear Switches,RGB Rainbow Backlit,26 Anti Ghosting keys,Removable Wrist Rest,Square Keycaps,Full Size Wired Keyboard for Windows/Mac/PC–Black</span><hr>
+									<strong class="product-price">$20.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/JBLhead.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">JBL Quantum 100 Wired Over Ear Gaming Headphones with Mic</a></h3>
+								<div class="meta">
+									<span>40mm Realistic Dynamic Drivers, Detachable Boom Mic,1kHz Sensitivity,Memory Foam Cushioning,PC/Mobile/PS/Xbox/Nintendo/VR Compatible-Black</span><hr>
+									<strong class="product-price">$25.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/CoolPad.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Ant Esports NC230 RGB Gaming Notebook Cooler</a></h3>
+								<div class="meta">
+									<span>10"-17" + Gaming Laptop Cooling Pad for PC + USB Powered Fan + Very Stable and Silent + Compatible Mac and PS5/PS4</span><hr>
+									<strong class="product-price">$10.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/LapStand.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Zebronics-NS1000 Laptop Stand</a></h3>
+								<div class="meta">
+									<span>Featuring Foldable Design, Anti-Slip Silicone Rubber Pads, Supports Maximum of 5kgs Weight, 6 Adjustable Levels.</span><hr>
+									<strong class="product-price">$17.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Monitor.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">ZEBRONICS Pixigo A16, 15.6 inch Portable Monitor</a></h3>
+								<div class="meta">
+									<span>FHD 1080p, 180° Adjustable Stand, Lightweight, 16:9 Aspect Ratio, 300Nits, 16.7M Colors, Dual Input - Type C + Mini HDMI, Built-in Speakers</span><hr>
+									<strong class="product-price">$120.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/RGBmousepad.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">SPEED RGB Gaming Mouse Pad</a></h3>
+								<div class="meta">
+									<span>Soft Glowing 14 LED Modes, Gaming Desk Keyboard Pad, Mouse Mat, Non-Slip Rubber Base - 78x30 cm - Black</span><hr>
+									<strong class="product-price">$15.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/USBhub.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Honeywell 4-in-1 Ultra Slim USB Hub USB 3.0 x USB 2.0 Ports</a></h3>
+								<div class="meta">
+									<span>30cms Cable, DataTransfer Speed Upto 5GBPS, Compatible with All USB,PC,Speaker,Laptop,Hard Drive etc.</span><hr>
+									<strong class="product-price">$10.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Gamepad.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Ant Esports GP310 Wireless Gamepad</a></h3>
+								<div class="meta">
+									<span>Compatible for PC & Laptop (Windows 10/8 /7, Steam) / PS3 / Android</span><hr>
+									<strong class="product-price">$40.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Webcam.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Logitech Brio 100 Full HD Webcam</a></h3>
+								<div class="meta">
+									<span>for Meetings and Streaming, Auto-Light Balance, Built-in Mic, Privacy Shutter, USB-A, for Microsoft Teams, Google Meet, Zoom and More- Graphite</span><hr>
+									<strong class="product-price">$50.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Mic.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">DIGITEK® DWM-116 2-in-1 Wireless Microphone</a></h3>
+								<div class="meta">
+									<span>2.4GHz, Magnetic Collar Clip, 360° Sound Capture, 40m Range, 6Hr Battery, Type C-to-C & C to LTC, DSLR, iOS & Android Compatible, for Interviews & Vlogging</span><hr>
+									<strong class="product-price">$50.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Bagpack.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">FUR JADEN Anti Theft Number Lock Backpack Bag </a></h3>
+								<div class="meta">
+									<span>with 15.6 Inch Laptop Compartment, USB Charging Port & Organizer Pocket</span><hr>
+									<strong class="product-price">$45.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/Powerbank.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">Ambrane Magsafe Wireless 10000Mah Fast Charging</a></h3>
+								<div class="meta">
+									<span>USB Type-C Input Power Bank, Strong Magnet, 22.5W Output For iPhone 12 & Above, Android & Other Qi Enabled Devices + Magnetic Ring (Aerosync Snap, Blue)</span><hr>
+									<strong class="product-price">$25.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/speaker.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">JBL Flip 6 Wireless Portable Bluetooth Speaker</a></h3>
+								<div class="meta">
+									<span>Pro Sound, Upto 12 Hours Playtime, IP67 Water & Dustproof, PartyBoost & Personalization App (Without Mic, Black)</span><hr>
+									<strong class="product-price">$110.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-12 col-sm-6 col-md-4 mb-5">
+						<div class="post-entry">
+							<a href="#" class="post-thumbnail"><img src="{% static 'images/SSD.jpg' %}" alt="Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="#">SanDisk Extreme Portable 2TB</a></h3>
+								<div class="meta">
+									<span>1050MB/s R, 1000MB/s W, 3mtr Drop Protection, IP65 Water/dust Resistance, HW Encryption, PC,MAC & TypeC Smartphone Compatible, 5Y Warranty, External SSD, Monterey Color</span><hr>
+									<strong class="product-price">$175.00</strong>
+								</div>
+								<a href="#" class="btn btn-outline-primary btn-sm mt-2">Add to Cart</a><hr>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Blog Section -->	
+
+		
+
+		<!-- Start Testimonial Slider -->
+		<div class="testimonial-section before-footer-section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-7 mx-auto text-center">
+						<h2 class="section-title">Reviews</h2>
+					</div>
+				</div>
+
+				<div class="row justify-content-center">
+					<div class="col-lg-12">
+						<div class="testimonial-slider-wrap text-center">
+
+							<div id="testimonial-nav">
+								<span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+								<span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+							</div>
+
+							<div class="testimonial-slider">
+								
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;Super smooth experience! The website is easy to use, and I got my laptop delivered faster than expected. Plus, customer support actually replies instantly — which is rare these days!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/EobardThawne.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Eobard Thawne</h3>
+													<span class="position d-block mb-3">CEO, Founder, S.T.A.R labs.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;Loved the product quality and the packaging. They made modern tech feel simple and accessible — even for someone like me who’s not very tech-savvy. Definitely coming back!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/BruceWayne.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Bruce Wayne</h3>
+													<span class="position d-block mb-3">CEO, Founder, Wayne Enterprises.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+								<div class="item">
+									<div class="row justify-content-center">
+										<div class="col-lg-8 mx-auto">
+
+											<div class="testimonial-block text-center">
+												<blockquote class="mb-5">
+													<p>&ldquo;What really stood out was their 24/7 support. I had a small issue setting up my device, and they walked me through everything patiently. 10/10 service!&rdquo;</p>
+												</blockquote>
+
+												<div class="author-info">
+													<div class="author-pic">
+														<img src="{% static 'images/TonyStark.jpg' %}" alt="Maria Jones" class="img-fluid">
+													</div>
+													<h3 class="font-weight-bold">Tony Stark</h3>
+													<span class="position d-block mb-3">CEO, Founder, Philanthropist, Stark Industries.</span>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div> 
+								<!-- END item -->
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Testimonial Slider -->
+
+		<!-- Start Footer Section -->
+		<footer class="footer-section">
+			<div class="container relative">
+
+				<div class="sofa-img">
+					<img src="{% static 'images/Dual.png' %}" alt="Image" class="img-fluid">
+				</div>
+
+				<div class="row g-5 mb-5">
+					<div class="col-lg-4">
+						<div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">NGL<span>.</span></a></div>
+						<p class="mb-4">We believe every gamer deserves the edge. That’s why we bring you a curated range of high-performance gaming laptops built to handle the most intense gameplay. Whether you're battling in competitive arenas or exploring immersive open worlds, our mission is to power your journey with speed, style, and cutting-edge technology—one epic machine at a time.</p>
+
+						<ul class="list-unstyled custom-social">
+							<li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+							<li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
+						</ul>
+					</div>
+
+					<div class="col-lg-8">
+						<div class="row links-wrap">
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">About us</a></li>
+									<li><a href="#">Services</a></li>
+									<li><a href="#">Blog</a></li>
+									<li><a href="#">Contact us</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Support</a></li>
+									<li><a href="#">Knowledge base</a></li>
+									<li><a href="#">Live chat</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Jobs</a></li>
+									<li><a href="#">Our team</a></li>
+									<li><a href="#">Leadership</a></li>
+									<li><a href="#">Privacy Policy</a></li>
+								</ul>
+							</div>
+
+							<div class="col-6 col-sm-6 col-md-3">
+								<ul class="list-unstyled">
+									<li><a href="#">Laptops</a></li>
+									<li><a href="#">Accessories</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="border-top copyright">
+					<div class="row pt-4">
+						<div class="col-lg-6">
+							<p class="mb-2 text-center text-lg-start">Copyright &copy;<script>document.write(new Date().getFullYear());</script>. All Rights Reserved. &mdash; Designed with love by <a href="https://untree.co">Untree.co</a> Distributed By <a hreff="https://themewagon.com">ThemeWagon</a>  <!-- License information: https://untree.co/license/ -->
+            </p>
+						</div>
+
+						<div class="col-lg-6 text-center text-lg-end">
+							<ul class="list-unstyled d-inline-flex ms-auto">
+								<li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+								<li><a href="#">Privacy Policy</a></li>
+							</ul>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</footer>
+		<!-- End Footer Section -->	
+
+
+		<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+		<script src="{% static 'js/tiny-slider.js' %}"></script>
+		<script src="{% static 'js/custom.js' %}"></script>
+	</body>
+
+</html>

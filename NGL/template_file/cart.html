@@ -1,0 +1,316 @@
+<!-- /*
+* Bootstrap 5
+* Template Name: Furni
+* Template Author: Untree.co
+* Template URI: https://untree.co/
+* License: https://creativecommons.org/licenses/by/3.0/
+*/ -->
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="author" content="Untree.co">
+	<link rel="shortcut icon" href="{% static 'NGL.jpg' %}">
+
+	<meta name="description" content="" />
+	<meta name="keywords" content="bootstrap, bootstrap4" />
+
+	<!-- Bootstrap CSS -->
+	<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
+	<link href="{% static 'css/style.css' %}" rel="stylesheet">
+	<link href="{% static 'css/premium.css' %}" rel="stylesheet">
+	<title>NGL - Next Generation Loadout</title>
+</head>
+
+<body>
+	<!-- Start Header/Navigation -->
+	<nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+		<div class="container">
+			<a class="navbar-brand" href="index">NGL<span>.</span></a>
+
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navbarsFurni">
+				<ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+					<li><a class="nav-link" href="../index">Home</a></li>
+					<li><a class="nav-link" href="../shop">Products</a></li>
+					<li><a class="nav-link" href="../about">About</a></li>
+					<li><a class="nav-link" href="../services">Services</a></li>
+					<!-- <li><a class="nav-link" href="blog">Accessories</a></li> -->
+					<li><a class="nav-link" href="../contact">Contact us</a></li>
+				</ul>
+
+				<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+					<li><a class="nav-link" href="../cart/"><img src="{% static 'images/cart.svg' %}"></a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+	<!-- End Header/Navigation -->
+
+	<!-- Start Hero Section -->
+	<div class="hero">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-5">
+					<div class="intro-excerpt">
+						<h1>Your Cart</h1>
+						<p class="lead">Review the items you've added before checkout.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Hero Section -->
+
+	<div class="untree_co-section before-footer-section">
+		<div class="container">
+			<div class="row mb-5">
+				<div class="container my-5">
+					<h2 class="mb-4 text-center"></h2>
+
+					{% if cart_items %}
+					<div class="row">
+						{% for item in cart_items %}
+						<div class="col-md-6 col-lg-4 mb-4">
+							<div class="card shadow-lg p-3 h-100" style="background: rgba(212,168,87,0.1);">
+								<!-- Product Image -->
+								<img src="{{ item.product.image.url }}" class="card-img-top img-fluid rounded" alt="{{ item.product.name }}">
+
+								<div class="card-body">
+									<!-- Product Name -->
+									<h5 class="card-title">{{ item.product.name }}</h5>
+
+									<!-- Price and Quantity -->
+									<p class="card-text">
+										<h5><strong>Price:</strong> ₹{{ item.product.price }}<br></h5>
+										<br>
+										<h6><strong>Quantity:</strong></h6>
+
+										<!-- Quantity Controls -->
+										<div class="d-flex align-items-center">
+											<form action="{% url 'decrease_quantity' item.id %}" method="POST" style="display: inline;">
+												{% csrf_token %}
+												<button type="submit" class="btn btn-outline-secondary btn-sm">-</button>
+											</form>
+
+											<h6><span class="mx-3">{{ item.quantity }}</span></h6>
+
+											<form action="{% url 'increase_quantity' item.id %}" method="POST" style="display: inline;">
+												{% csrf_token %}
+												<button type="submit" class="btn btn-outline-secondary btn-sm">+</button>
+											</form>
+										</div>
+									</p>
+
+									<!-- Remove Button -->
+									<button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#removeModal{{ item.id }}">
+										Remove
+									</button>
+									<!-- Remove Confirmation Modal -->
+									<div class="modal fade" id="removeModal{{ item.id }}" tabindex="-1" aria-labelledby="removeModalLabel{{ item.id }}" aria-hidden="true">
+										<div class="modal-dialog modal-dialog-centered">
+											<div class="modal-content shadow-lg border-0">
+												<div class="modal-header bg-danger text-white">
+													<h5 class="modal-title" id="removeModalLabel{{ item.id }}">Confirm Removal</h5>
+													<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+												</div>
+
+												<div class="modal-body text-center">
+													<p class="mb-3 fs-5">
+														Are you sure you want to remove <strong>{{ item.product.name }}</strong> from your cart?
+													</p>
+													<img src="{{ item.product.image.url }}"  width="80" class="rounded mb-3 alt="{{ item.product.image.url }}">
+												</div>
+
+												<div class="modal-footer justify-content-center">
+													<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+													<!-- Actual Remove Form -->
+													<form action="{% url 'remove_from_cart' item.id %}" method="POST" class="d-inline">
+														{% csrf_token %}
+														<button type="submit" class="btn btn-danger">Remove</button>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						{% endfor %}
+					</div>
+
+					{% else %}
+					<h3><p class="text-center mt-5">Your Cart is Empty.</p></h3>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="row">
+                <div class="col-md-6">
+					<div class="row mb-5">
+						<div class="col-md-6 mb-3 mb-md-0">
+							<div class="col-md-6 mb-3 mb-md-0 text-end mt-3">
+								<button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#clearCartModal">
+									Clear 🗑️
+								</button>
+							</div>
+
+							<div class="modal fade" id="clearCartModal" tabindex="-1" aria-labelledby="clearCartModalLabel" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content shadow-lg border-0">
+										<div class="modal-header bg-warning text-dark">
+											<h5 class="modal-title" id="clearCartModalLabel">Confirm Clear Cart</h5>
+											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+										</div>
+
+										<div class="modal-body text-center">
+											<p class="mb-3 fs-5">Are you sure you want to clear all items from your cart?</p>
+											<img src="{% static 'images/cart.svg' %}" width="60" class="mb-3" alt="Cart Icon">
+										</div>
+
+										<div class="modal-footer justify-content-center">
+											<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+											<!-- Actual Clear Form -->
+											<form action="{% url 'clear_cart' %}" method="POST" class="d-inline">
+												{% csrf_token %}
+												<button type="submit" class="btn btn-warning">Clear Cart</button>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<a href="{% url 'shop' %}" class="btn btn-outline-primary mt-3">Continue Shopping</a>
+						</div>
+					</div>
+                </div>
+                <div class="col-md-6 pl-5">
+					<div class="row justify-content-end">
+						<div class="col-md-7">
+							<div class="row">
+								<div class="col-md-12 text-right border-bottom mb-5">
+									<h3 class="text-white h4 text-uppercase">Cart Total</h3>
+								</div>
+							</div>
+							{% for item in cart_items %}
+							<div class="row mb-3">
+								<div class="col-md-6 text-right">
+									<strong class="text-white">{{ item.product.name }} x {{ item.quantity }}</strong>
+									<hr>
+								</div>
+							</div>
+							{% endfor %}
+							<div class="row mb-5">
+								<div class="col-md-6">
+									<span class="text-white">Grand Total</span>
+								</div>
+								<div class="col-md-6 text-right">
+									<strong class="text-white">₹{{ total|floatformat:2 }}</strong>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-12">
+									<button class="btn btn-black btn-lg py-3 btn-block" onclick="window.location='../checkout'">Proceed To Checkout</button>
+								</div>
+							</div>
+						</div>
+					</div>
+                </div>
+			</div>
+        </div>
+	</div>
+
+	<!-- Start Footer Section -->
+	<footer class="footer-section">
+		<div class="container relative">
+
+			<div class="sofa-img">
+				<img src="{% static 'images/Dual.png' %}" alt="Image" class="img-fluid">
+			</div>
+
+			<div class="row g-5 mb-5">
+				<div class="col-lg-4">
+					<div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">NGL<span>.</span></a></div>
+					<p class="mb-4">We believe every gamer deserves the edge. That’s why we bring you a curated range of high-performance gaming laptops built to handle the most intense gameplay. Whether you're battling in competitive arenas or exploring immersive open worlds, our mission is to power your journey with speed, style, and cutting-edge technology—one epic machine at a time.</p>
+
+					<ul class="list-unstyled custom-social">
+						<li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+						<li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
+						<li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+						<li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
+					</ul>
+				</div>
+
+				<div class="col-lg-8">
+					<div class="row links-wrap">
+						<div class="col-6 col-sm-6 col-md-3">
+							<ul class="list-unstyled">
+								<li><a href="#">About us</a></li>
+								<li><a href="#">Services</a></li>
+								<!-- <li><a href="#">Blog</a></li> -->
+								<li><a href="#">Contact us</a></li>
+							</ul>
+						</div>
+
+						<div class="col-6 col-sm-6 col-md-3">
+							<ul class="list-unstyled">
+								<li><a href="#">Support</a></li>
+								<li><a href="#">Knowledge base</a></li>
+								<li><a href="#">Live chat</a></li>
+							</ul>
+						</div>
+
+						<div class="col-6 col-sm-6 col-md-3">
+							<ul class="list-unstyled">
+								<li><a href="#">Jobs</a></li>
+								<li><a href="#">Our team</a></li>
+								<li><a href="#">Leadership</a></li>
+								<li><a href="#">Privacy Policy</a></li>
+							</ul>
+						</div>
+
+						<div class="col-6 col-sm-6 col-md-3">
+							<ul class="list-unstyled">
+								<li><a href="#">Products</a></li>
+								<!-- <li><a href="#">Accessories</a></li> -->
+							</ul>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="border-top copyright">
+				<div class="row pt-4">
+					<div class="col-lg-6">
+						<p class="mb-2 text-center text-lg-start">Copyright &copy;<script>document.write(new Date().getFullYear());</script>. All Rights Reserved. &mdash; Designed with love by <a href="https://untree.co">Untree.co</a> Distributed By <a hreff="https://themewagon.com">ThemeWagon</a>  <!-- License information: https://untree.co/license/ --></p>
+					</div>
+
+					<div class="col-lg-6 text-center text-lg-end">
+						<ul class="list-unstyled d-inline-flex ms-auto">
+							<li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+							<li><a href="#">Privacy Policy</a></li>
+						</ul>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</footer>
+	<!-- End Footer Section -->	
+
+	<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+	<script src="{% static 'js/tiny-slider.js' %}"></script>
+	<script src="{% static 'js/custom.js' %}"></script>
+</body>
+</html>
